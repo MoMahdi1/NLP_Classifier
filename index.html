@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Classifier</title>
+</head>
+<body>
+
+    <h2>Text Classifier</h2>
+
+    <input type="text" id="textInput" placeholder="اكتب النص هنا" style="width:300px;">
+    <button onclick="predict()">Predict</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        async function predict() {
+            const text = document.getElementById("textInput").value;
+
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerHTML =
+                `
+                اللغة: ${data.language} <br>
+                التصنيف: ${data.label} <br>
+               
+                `;
+        }
+    </script>
+
+</body>
+</html>
